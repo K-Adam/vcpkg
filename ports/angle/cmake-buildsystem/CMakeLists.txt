@@ -265,6 +265,7 @@ if (USE_ANGLE_EGL OR ENABLE_WEBGL)
         ${libglesv2_sources}
     )
     target_include_directories(GLESv2 PRIVATE ${ANGLE_PRIVATE_INCLUDE_DIRECTORIES})
+    target_include_directories(GLESv2 PUBLIC $<INSTALL_INTERFACE:include>)
     target_compile_definitions(GLESv2 PRIVATE
         ${no_gl_prototypes}
         LIBGLESV2_IMPLEMENTATION
@@ -293,6 +294,7 @@ if (USE_ANGLE_EGL OR ENABLE_WEBGL)
             ${libegl_sources}
         )
         target_include_directories(EGL PRIVATE ${ANGLE_PRIVATE_INCLUDE_DIRECTORIES})
+        target_include_directories(EGL PUBLIC $<INSTALL_INTERFACE:include>)
         target_compile_definitions(EGL PRIVATE
             ${ANGLE_DEFINITIONS}
             ${gl_prototypes}
